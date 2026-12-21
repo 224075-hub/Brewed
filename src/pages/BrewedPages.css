@@ -1,0 +1,288 @@
+
+.brewed-page {
+  --coffee: #684b38;
+  --cream: #faf7f2;
+  --muted: #8a7b70;
+  --line: #e8dfd5;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+  background: var(--cream);
+  color: #382c24;
+  font-family: "Segoe UI", sans-serif;
+  text-align: left;
+  border-radius: 20px;
+}
+
+.brewed-page * {
+  box-sizing: border-box;
+}
+
+.brewed-heading {
+  margin-bottom: 28px;
+}
+
+.brewed-eyebrow {
+  color: #a08063;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brewed-heading h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  color: #493426;
+  line-height: 1.2;
+  margin: 10px 0;
+  font-weight: 650;
+}
+
+.brewed-heading p,
+.brewed-panel p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 20px;
+}
+
+.brewed-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.brewed-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.brewed-card span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.brewed-card h2 {
+  font-size: 25px;
+  color: var(--coffee);
+  margin: 10px 0 4px;
+  line-height: 1.3;
+}
+
+.brewed-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.brewed-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+.brewed-panel h2 {
+  color: #493426;
+  font-size: 19px;
+  margin: 0 0 18px;
+}
+
+.brewed-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.brewed-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.brewed-form-grid input,
+.brewed-form-grid select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded4c9;
+  background: #fcfaf7;
+  border-radius: 8px;
+  color: #382c24;
+  font: inherit;
+  outline: none;
+}
+
+.brewed-form-grid input:focus,
+.brewed-form-grid select:focus {
+  border-color: #a08063;
+  box-shadow: 0 0 0 3px #a080631a;
+}
+
+.brewed-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5eee5;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.brewed-total strong {
+  font-size: 21px;
+  color: var(--coffee);
+}
+
+.brewed-page button,
+.brewed-nav button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.brewed-page button:hover,
+.brewed-nav button:hover {
+  opacity: 0.8;
+}
+
+.brewed-primary {
+  background: #684b38;
+  color: #fff;
+}
+
+.brewed-secondary,
+.brewed-edit {
+  background: #f0e7dc;
+  color: #684b38;
+}
+
+.brewed-delete {
+  background: #fbeaea;
+  color: #b34b4b;
+}
+
+.brewed-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brewed-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.brewed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.brewed-table th {
+  background: #f5f0e9;
+  color: #806b59;
+  padding: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brewed-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #eee7df;
+  white-space: nowrap;
+}
+
+.brewed-table tbody tr:hover {
+  background: #fcfaf7;
+}
+
+.brewed-empty {
+  text-align: center;
+  color: #998b7e;
+  padding: 36px !important;
+}
+
+.brewed-page .brewed-error {
+  color: #a63e3e;
+  background: #fff0f0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.brewed-page .brewed-success {
+  color: #427354;
+  background: #edf6ee;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.brewed-page .brewed-positive {
+  color: #427354;
+  font-weight: 600;
+}
+
+.brewed-page .brewed-negative {
+  color: #b34b4b;
+  font-weight: 600;
+}
+
+.brewed-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.brewed-nav button {
+  background: #eee5da;
+  color: #684b38;
+}
+
+.brewed-nav button.active {
+  background: #684b38;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .brewed-page {
+    padding: 16px;
+  }
+
+  .breed-panel,
+  .brewed-panel {
+    padding: 16px;
+  }
+
+  .brewed-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brewed-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brewed-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brewed-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,6 +4,10 @@ import { useState } from "react";
 import { CONFIG } from "./game/config.js";
 import { nextDay, getNetPrice, initialGameState, kgInStock } from "./game/gameLogic.js";
 import { getDemand } from "./game/demandApi.js";
+import Inventory from "./pages/Inventory.jsx";
+import History from "./pages/History.jsx";
+import "./pages/BrewedPages.css";
+
 
 const fakeBatches = [
   { id: 1, bean_type: "Arabica", kg: 4, cost_per_kg: 35, created_at: "2026-12-01" },
@@ -14,6 +18,9 @@ const fakeBatches = [
 export default function App() {
   const [state, setState] = useState(initialGameState());
   const [batches, setBatches] = useState(fakeBatches);
+  const [page, setPage] = useState("dashboard");
+  const [history, setHistory] = useState([]);
+
 
   const [price, setPrice] = useState(4.5);
   const [voucherOn, setVoucherOn] = useState(false);
@@ -51,10 +58,56 @@ export default function App() {
         })
     );
     setResult({ ...out.result, source });
+    setHistory((previous) => [...previous, out.log]);
   }
 
   return (
-    <div style={{ maxWidth: 520, margin: "2rem auto", fontFamily: "sans-serif" }}>
+  <>
+    <nav className="brewed-nav">
+      <button
+        className={page === "dashboard" ? "active" : ""}
+        onClick={() => setPage("dashboard")}
+        disabled={loading}
+      >
+        Dashboard
+      </button>
+
+      <button
+        className={page === "inventory" ? "active" : ""}
+        onClick={() => setPage("inventory")}
+        disabled={loading}
+      >
+        Inventory
+      </button>
+
+      <button
+        className={page === "history" ? "active" : ""}
+        onClick={() => setPage("history")}
+        disabled={loading}
+      >
+        History
+      </button>
+    </nav>
+
+    {page === "inventory" && (
+      <Inventory
+        state={state}
+        setState={setState}
+        batches={batches}
+        setBatches={setBatches}
+      />
+    )}
+
+    {page === "history" && (
+      <History history={history} />
+    )}
+
+    {page === "dashboard" && (
+      <div style={{
+        maxWidth: 520,
+        margin: "2rem auto",
+        fontFamily: "sans-serif"
+      }}>
       <h1>Brewed: Dashboard (test)</h1>
       <p>
         <b>Day:</b> {state.day} &nbsp; <b>Cash:</b> RM {state.cash.toFixed(2)}
@@ -143,6 +196,8 @@ export default function App() {
           ))}
         </div>
       )}
-    </div>
+         </div>
+    )}
+  </>
   );
 }
